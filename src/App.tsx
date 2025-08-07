@@ -1,35 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import { Box, Button, Divider, styled } from "@mui/material";
+import { useThemeContext } from "./context/ThemeContext";
 
+const CustomBox = styled(Box)(({ theme }) => ({
+  backgroundColor: theme.palette.background.paper,
+  color: theme.palette.text.primary,
+  padding: "20px",
+  borderRadius: "8px",
+}));
 function App() {
-  const [count, setCount] = useState(0)
-
+  const { toggleTheme } = useThemeContext();
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <Button
+        variant="outlined"
+        onClick={toggleTheme}
+        sx={{ color: "primary.main" }}
+      >
+        Toggle Theme
+      </Button>
+      <Divider variant="middle" />
+      <CustomBox>Box Compo</CustomBox>
+    </div>
+  );
 }
 
-export default App
+export default App;
